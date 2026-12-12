@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">DirGlance architecture card</title>
+  <desc id="desc">Dark local-first architecture pipeline for DirGlance.</desc>
+  <defs>
+    <pattern id="archDots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#1E293B" fill-opacity="0.5"/>
+    </pattern>
+    <radialGradient id="archTopGlow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="archArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <filter id="archGlowFilter" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#10B981" flood-opacity="0.6"/>
+    </filter>
+    <clipPath id="archClip1"><rect x="56" y="124" width="336" height="196" rx="16"/></clipPath>
+    <clipPath id="archClip2"><rect x="432" y="124" width="336" height="196" rx="16"/></clipPath>
+    <clipPath id="archClip3"><rect x="808" y="124" width="336" height="196" rx="16"/></clipPath>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="#060911" stroke="#1E293B" stroke-width="1"/>
+  <rect x="1" y="1" width="1198" height="358" rx="19" fill="url(#archDots)"/>
+  <rect x="1" y="1" width="1198" height="220" rx="19" fill="url(#archTopGlow)"/>
+  <text x="600" y="52" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.14em" fill="#64748B">LOCAL-FIRST ARCHITECTURE · 127.0.0.1 ONLY</text>
+  <text x="600" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em" fill="#F8FAFC">From raw directory to interactive Bento UI in <tspan fill="#10B981">under a second</tspan>.</text>
+  <g clip-path="url(#archClip1)">
+    <rect x="56" y="124" width="336" height="196" rx="16" fill="#0D1320" stroke="#1E293B" stroke-width="1"/>
+    <text x="80" y="166" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Local Directory</text>
+    <text x="80" y="200" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">CSV, TSV, JSON, JSONL</text>
+    <text x="80" y="224" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">SQLite (read-only)</text>
+    <text x="80" y="248" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">PDF, Markdown, logs</text>
+    <text x="80" y="300" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.08em" fill="#64748B">READ-ONLY SCAN</text>
+  </g>
+  <g filter="url(#archGlowFilter)">
+    <line x1="392" y1="222" x2="432" y2="222" stroke="url(#archArrowGrad)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="392" cy="222" r="4.5" fill="#10B981"/>
+    <polygon points="432,222 420,214 420,230" fill="#06B6D4"/>
+  </g>
+  <g clip-path="url(#archClip2)">
+    <rect x="432" y="124" width="336" height="196" rx="16" fill="#0D1320" stroke="#1E293B" stroke-width="1"/>
+    <text x="456" y="166" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">DirGlance Engine</text>
+    <text x="456" y="200" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">Schema &amp; KPI inference</text>
+    <text x="456" y="224" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">Root-jail + token auth</text>
+    <text x="456" y="248" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">Optional Ollama AI</text>
+    <text x="456" y="300" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.08em" fill="#64748B">ZERO EGRESS</text>
+  </g>
+  <g filter="url(#archGlowFilter)">
+    <line x1="768" y1="222" x2="808" y2="222" stroke="url(#archArrowGrad)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="768" cy="222" r="4.5" fill="#10B981"/>
+    <polygon points="808,222 796,214 796,230" fill="#06B6D4"/>
+  </g>
+  <g clip-path="url(#archClip3)">
+    <rect x="808" y="124" width="336" height="196" rx="16" fill="#0D1320" stroke="#1E293B" stroke-width="1"/>
+    <text x="832" y="166" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Browser &amp; Agents</text>
+    <text x="832" y="200" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">Bento UI + SVG charts</text>
+    <text x="832" y="224" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">Command palette ⌘K</text>
+    <text x="832" y="248" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94A3B8">SKILL.md for agents</text>
+    <text x="832" y="300" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.08em" fill="#64748B">LOCALHOST UI</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "name": "dirglance",
+  "version": "0.1.0",
+  "description": "Turn any local directory into a fast, interactive local web dashboard.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "dirglance": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node --input-type=module -e \"import fs from 'node:fs';import path from 'node:path';const src='src/web';const dst='dist/web';fs.mkdirSync(dst,{recursive:true});for(const f of fs.readdirSync(src)){fs.copyFileSync(path.join(src,f),path.join(dst,f));}\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "open": "^10.1.0",
+    "papaparse": "^5.4.1",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/papaparse": "^5.3.15",
+    "typescript": "^5.7.2"
+  }
+}

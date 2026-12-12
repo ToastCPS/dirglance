@@ -1,0 +1,36 @@
+---
+name: dirglance
+description: Inspect local data folders with dirglance to generate an instant dashboard, file summaries, charts, and searchable previews.
+---
+
+# DirGlance Skill
+
+Use this skill when the user wants to quickly understand a local directory that contains mixed files such as CSV, JSON, JSONL, SQLite, Markdown, logs, text, or PDFs.
+
+## When to invoke
+
+- User asks: "what is in this folder?", "summarize this data directory", "explore these files", "visualize local datasets"
+- User wants a fast local dashboard for a project/data folder
+- User wants searchable previews without manual parsing steps
+
+## Preferred commands
+
+```bash
+npx dirglance --demo
+npx dirglance .
+npx dirglance ./path/to/folder --no-open
+```
+
+## Agent workflow
+
+1. Confirm target directory path.
+2. Run `npx dirglance <path> --no-open` for inspection workflows.
+3. Use the generated local URL and API endpoints (`/api/overview`, `/api/files`, `/api/search`) to report findings.
+4. Summarize file groups, record counts, anomalies, and the most relevant files.
+5. If asked for visuals, call out the auto-detected chart inputs and suggested next charts.
+
+## Safety posture
+
+- Keep traffic local (`127.0.0.1`).
+- Do not exfiltrate files by default.
+- Respect path restrictions and local-only operation.

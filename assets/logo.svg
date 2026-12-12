@@ -1,0 +1,24 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#070A12" />
+    </linearGradient>
+    <linearGradient id="brand-grad" x1="26" y1="34" x2="102" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <radialGradient id="glow" cx="64" cy="66" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg-grad)" stroke="#1E293B" stroke-width="2" />
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#glow)" />
+  <path d="M28 42C28 37.5817 31.5817 34 36 34H51.5C53.8 34 55.98 35.02 57.45 36.78L61.2 41.22C62.67 42.98 64.85 44 67.15 44H92C96.4183 44 100 47.5817 100 52V86C100 90.4183 96.4183 94 92 94H36C31.5817 94 28 90.4183 28 86V42Z" stroke="url(#brand-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M29 52H99" stroke="url(#brand-grad)" stroke-width="3" stroke-opacity="0.45" />
+  <path d="M42 71C47.5 62.5 55.2 58.5 64 58.5C72.8 58.5 80.5 62.5 86 71C80.5 79.5 72.8 83.5 64 83.5C55.2 83.5 47.5 79.5 42 71Z" stroke="url(#brand-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="55" y="71" width="4" height="7" rx="2" fill="#10B981" />
+  <rect x="62" y="66" width="4" height="12" rx="2" fill="#0EC4A9" />
+  <rect x="69" y="63" width="4" height="15" rx="2" fill="#06B6D4" />
+</svg>

@@ -1,0 +1,64 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="DirGlance logo" width="88" height="88" />
+</p>
+
+<h1 align="center">DirGlance</h1>
+
+<p align="center">Turn any local directory into a fast, interactive dashboard in seconds.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/dirglance"><img alt="npm version" src="https://img.shields.io/npm/v/dirglance?color=10B981&label=npm&style=flat-square" /></a>
+  <a href="https://github.com/dirglance/dirglance"><img alt="GitHub stars" src="https://img.shields.io/github/stars/dirglance/dirglance?color=06B6D4&style=flat-square" /></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square" /></a>
+  <img alt="Node.js >= 20" src="https://img.shields.io/badge/node-%3E%3D20-1E293B?style=flat-square" />
+</p>
+
+## Quickstart
+
+```bash
+npx dirglance --demo
+```
+
+Point DirGlance at any local folder:
+
+```bash
+npx dirglance ./your-folder
+```
+
+Common flags:
+
+```bash
+npx dirglance ./your-folder --port 4400 --no-open
+```
+
+## Dashboard preview
+
+<p align="center">
+  <img src="assets/dashboard-preview.png" alt="DirGlance Bento dashboard preview" width="100%" />
+</p>
+
+## Supported Formats
+
+| Category | Formats | What you get |
+| --- | --- | --- |
+| Tabular | CSV, TSV, JSON, JSONL | Schema inference, previews, numeric summaries, chart hints |
+| Databases | SQLite (`.db`, `.sqlite`, `.sqlite3`) | Read-only table previews and row counts |
+| Documents & logs | Markdown, TXT, LOG, PDF | Extracted text, search snippets, log severity highlights |
+
+## Security & Privacy
+
+| Guarantee | Details |
+| --- | --- |
+| Loopback only | HTTP server binds to `127.0.0.1` |
+| Per-session auth | Random token required for API/UI access |
+| Path safety | Requests are resolved and validated inside the selected root |
+| Safe defaults | Skips symlink escapes, `.git`, `node_modules`, and hidden dotfiles |
+| No external egress by default | Your files stay local unless you explicitly use local Ollama |
+
+## AI Agents
+
+DirGlance ships with `SKILL.md` at the repo root for agent runtimes that support skills. Use it to standardize how agents launch DirGlance, inspect `/api/overview` and `/api/files`, and summarize findings.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

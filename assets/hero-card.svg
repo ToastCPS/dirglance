@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">DirGlance hero card</title>
+  <desc id="desc">Dark macOS-style showcase of DirGlance.</desc>
+  <defs>
+    <linearGradient id="heroOuterMesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#042F2E"/>
+      <stop offset="48%" stop-color="#082F49"/>
+      <stop offset="100%" stop-color="#05080F"/>
+    </linearGradient>
+    <pattern id="heroDotsOuter" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#1E293B" fill-opacity="0.45"/>
+    </pattern>
+    <pattern id="heroDotsInner" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.75" fill="#1E293B" fill-opacity="0.4"/>
+    </pattern>
+    <linearGradient id="heroBrandGrad" x1="26" y1="34" x2="102" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="heroLogoBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#070A12"/>
+    </linearGradient>
+    <radialGradient id="heroLogoGlow" cx="64" cy="66" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heroPrimaryPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="heroSplineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="heroAreaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="heroEndpointHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="heroWindowShadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="heroCardShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="heroClipUpper"><rect x="624" y="116" width="564" height="224" rx="16"/></clipPath>
+    <clipPath id="heroClipLowerL"><rect x="624" y="356" width="274" height="204" rx="16"/></clipPath>
+    <clipPath id="heroClipLowerR"><rect x="914" y="356" width="274" height="204" rx="16"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="url(#heroOuterMesh)"/>
+  <rect width="1280" height="640" fill="url(#heroDotsOuter)"/>
+  <g filter="url(#heroWindowShadow)">
+    <rect x="48" y="40" width="1184" height="560" rx="20" fill="#0A0E17" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  </g>
+  <rect x="48" y="40" width="1184" height="44" rx="20" fill="#0A0E17"/>
+  <rect x="48" y="64" width="1184" height="20" fill="#0A0E17"/>
+  <line x1="48" y1="84" x2="1232" y2="84" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="76" cy="62" r="6.5" fill="#FF5F56"/>
+  <circle cx="94" cy="62" r="6.5" fill="#FFBD2E"/>
+  <circle cx="112" cy="62" r="6.5" fill="#27C93F"/>
+  <rect x="500" y="50" width="280" height="24" rx="12" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+  <text x="640" y="67" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#94A3B8">127.0.0.1:4310/dirglance</text>
+  <rect x="1160" y="56" width="14" height="12" rx="2" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="1184" y="56" width="14" height="12" rx="2" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="1208" y="56" width="10" height="12" rx="1.5" fill="#64748B" fill-opacity="0.5"/>
+  <rect x="49" y="85" width="1182" height="514" fill="url(#heroDotsInner)"/>
+  <g transform="translate(92,116)">
+    <g transform="scale(0.328125)">
+      <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#heroLogoBg)" stroke="#1E293B" stroke-width="2"/>
+      <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#heroLogoGlow)"/>
+      <path d="M28 42C28 37.5817 31.5817 34 36 34H51.5C53.8 34 55.98 35.02 57.45 36.78L61.2 41.22C62.67 42.98 64.85 44 67.15 44H92C96.4183 44 100 47.5817 100 52V86C100 90.4183 96.4183 94 92 94H36C31.5817 94 28 90.4183 28 86V42Z" stroke="url(#heroBrandGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M29 52H99" stroke="url(#heroBrandGrad)" stroke-width="3" stroke-opacity="0.45"/>
+      <path d="M42 71C47.5 62.5 55.2 58.5 64 58.5C72.8 58.5 80.5 62.5 86 71C80.5 79.5 72.8 83.5 64 83.5C55.2 83.5 47.5 79.5 42 71Z" stroke="url(#heroBrandGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="55" y="71" width="4" height="7" rx="2" fill="#10B981"/>
+      <rect x="62" y="66" width="4" height="12" rx="2" fill="#0EC4A9"/>
+      <rect x="69" y="63" width="4" height="15" rx="2" fill="#06B6D4"/>
+    </g>
+  </g>
+  <text x="148" y="154" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="#F8FAFC">DirGlance</text>
+  <rect x="268" y="136" width="82" height="26" rx="13" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)"/>
+  <text x="309" y="154" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#10B981">v0.1.0</text>
+  <text x="92" y="226" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.03em" fill="#F8FAFC">Any folder becomes</text>
+  <text x="92" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.03em" fill="#94A3B8">an instant dashboard.</text>
+  <text x="92" y="322" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#94A3B8">Zero-config CLI for CSV, JSON, SQLite, PDF &amp; logs.</text>
+  <text x="92" y="346" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="15.5" fill="#94A3B8">100% local and private on your machine.</text>
+  <rect x="92" y="412" width="254" height="44" rx="999" fill="url(#heroPrimaryPill)"/>
+  <text x="219" y="439" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="14" fill="#FFFFFF">$ npx dirglance --demo</text>
+  <rect x="358" y="412" width="176" height="44" rx="999" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+  <text x="446" y="439" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0">0 config · Local</text>
+  <g filter="url(#heroCardShadow)" clip-path="url(#heroClipUpper)">
+    <rect x="624" y="116" width="564" height="224" rx="16" fill="#0F1522" stroke="#1E293B" stroke-width="1"/>
+    <text x="652" y="148" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.12em" fill="#64748B">PRIMARY METRIC</text>
+    <text x="652" y="190" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.03em" fill="#F8FAFC">$146.8k</text>
+    <rect x="792" y="166" width="86" height="26" rx="13" fill="rgba(16,185,129,0.18)"/>
+    <text x="835" y="184" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#A7F3D0">+17.4%</text>
+    <path d="M652,310 C716,306 756,260 816,250 C876,240 996,232 1156,220 L1156,318 L652,318 Z" fill="url(#heroAreaFill)"/>
+    <path d="M652,310 C716,306 756,260 816,250 C876,240 996,232 1156,220" fill="none" stroke="url(#heroSplineStroke)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="1156" cy="220" r="10" fill="url(#heroEndpointHalo)"/>
+    <circle cx="1156" cy="220" r="4.5" fill="#10B981"/>
+  </g>
+  <g filter="url(#heroCardShadow)" clip-path="url(#heroClipLowerL)">
+    <rect x="624" y="356" width="274" height="204" rx="16" fill="#0F1522" stroke="#1E293B" stroke-width="1"/>
+    <text x="648" y="386" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.12em" fill="#64748B">FILES BY TYPE</text>
+    <circle cx="761" cy="468" r="42" fill="none" stroke="#1E293B" stroke-width="10"/>
+    <circle cx="761" cy="468" r="42" fill="none" stroke="#10B981" stroke-width="10" stroke-dasharray="132 132" stroke-dashoffset="0" transform="rotate(-90 761 468)" stroke-linecap="round"/>
+    <circle cx="761" cy="468" r="42" fill="none" stroke="#06B6D4" stroke-width="10" stroke-dasharray="73 191" stroke-dashoffset="-132" transform="rotate(-90 761 468)" stroke-linecap="round"/>
+    <circle cx="761" cy="468" r="42" fill="none" stroke="#3B82F6" stroke-width="10" stroke-dasharray="59 205" stroke-dashoffset="-205" transform="rotate(-90 761 468)" stroke-linecap="round"/>
+    <text x="761" y="464" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">6</text>
+    <text x="761" y="482" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#64748B">Files</text>
+  </g>
+  <g filter="url(#heroCardShadow)" clip-path="url(#heroClipLowerR)">
+    <rect x="914" y="356" width="274" height="204" rx="16" fill="#0F1522" stroke="#1E293B" stroke-width="1"/>
+    <text x="938" y="386" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.12em" fill="#64748B">RECENT FILES</text>
+    <rect x="938" y="414" width="52" height="22" rx="11" fill="rgba(6,182,212,0.18)"/>
+    <text x="964" y="429" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#A5F3FC">SQLITE</text>
+    <text x="1002" y="430" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#E2E8F0">sales.db</text>
+    <text x="1164" y="430" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94A3B8">24 KB</text>
+    <rect x="938" y="456" width="44" height="22" rx="11" fill="rgba(16,185,129,0.18)"/>
+    <text x="960" y="471" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#A7F3D0">CSV</text>
+    <text x="1002" y="472" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#E2E8F0">orders.csv</text>
+    <text x="1164" y="472" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94A3B8">8.1 KB</text>
+    <rect x="938" y="498" width="42" height="22" rx="11" fill="rgba(245,158,11,0.18)"/>
+    <text x="959" y="513" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600" fill="#FDE68A">LOG</text>
+    <text x="1002" y="514" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#E2E8F0">server.log</text>
+    <text x="1164" y="514" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94A3B8">3.2 KB</text>
+  </g>
+</svg>
