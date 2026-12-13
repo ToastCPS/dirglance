@@ -16,7 +16,10 @@
   },
   "files": [
     "dist",
-    "assets"
+    "assets",
+    "README.md",
+    "SKILL.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && node --input-type=module -e \"import fs from 'node:fs';import path from 'node:path';const src='src/web';const dst='dist/web';fs.mkdirSync(dst,{recursive:true});for(const f of fs.readdirSync(src)){fs.copyFileSync(path.join(src,f),path.join(dst,f));}fs.chmodSync('dist/cli.js',0o755);\"",

@@ -2,10 +2,13 @@ import http from "node:http";
 import crypto from "node:crypto";
 import path from "node:path";
 import fs from "node:fs";
-import { URL } from "node:url";
+import { URL, fileURLToPath } from "node:url";
 import { FileRecord, OverviewPayload, SearchHit } from "./types.js";
 import { escapeHtml, formatBytes, tokenize } from "./utils.js";
 import { safeResolve } from "./security.js";
+
+const webIndexUrl = new URL("./web/index.html", import.meta.url);
+const assetsBase = fileURLToPath(new URL("../assets/", import.meta.url));
 
 export interface ServerContext {
   root: string;
@@ -176,21 +179,20 @@ export function createServer(ctx: ServerContext): http.Server {
       const pathname = url.pathname;
 
       if (pathname === "/" || pathname === "/index.html") {
-        const htmlPath = path.resolve(process.cwd(), "dist", "web", "index.html");
-        if (!fs.existsSync(htmlPath)) {
+        if (!fs.existsSync(webIndexUrl)) {
           res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
           res.end("UI not built");
           return;
         }
         res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
-        res.end(fs.readFileSync(htmlPath, "utf8"));
+        res.end(fs.readFileSync(webIndexUrl, "utf8"));
         return;
       }
 
       if (pathname.startsWith("/assets/")) {
         const assetRel = pathname.replace(/^\/assets\//, "");
-        const assetPath = path.resolve(process.cwd(), "assets", assetRel);
-        if (!assetPath.startsWith(path.resolve(process.cwd(), "assets"))) {
+        const assetPath = path.resolve(assetsBase, assetRel);
+        if (!assetPath.startsWith(assetsBase)) {
           res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
           res.end("Forbidden");
           return;
