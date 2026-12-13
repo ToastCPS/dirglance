@@ -5,7 +5,7 @@ import { z } from "zod";
 import { FileRecord } from "./types.js";
 import { buildOverview } from "./overview.js";
 import { isPathInsideRoot, safeResolve } from "./security.js";
-import { packageVersion } from "./utils.js";
+import { packageVersion, recordCountOf } from "./utils.js";
 
 export interface McpContext {
   root: string;
@@ -23,10 +23,6 @@ function errorResult(message: string) {
     isError: true,
     content: [{ type: "text" as const, text: message }]
   };
-}
-
-function recordCount(file: FileRecord): number {
-  return file.table?.rowCount ?? file.sqlite?.tables.reduce((a, t) => a + t.rowCount, 0) ?? 0;
 }
 
 function matches(value: unknown, query: string): boolean {
@@ -52,7 +48,7 @@ export async function startMcpServer(ctx: McpContext): Promise<void> {
     {
       title: "DirGlance list files",
       description:
-        "List indexed CSV, JSON, SQLite, PDF, Markdown, and log files with their relative paths, types, groups, sizes, modification times, and record counts.",
+        "List indexed CSV, Excel, JSON, SQLite, PDF, Markdown, and log files with their relative paths, types, groups, sizes, modification times, and record counts.",
       annotations: { readOnlyHint: true }
     },
     async () => {
@@ -63,7 +59,7 @@ export async function startMcpServer(ctx: McpContext): Promise<void> {
         group: file.group,
         sizeBytes: file.sizeBytes,
         modifiedAt: file.modifiedAt,
-        recordCount: recordCount(file)
+        recordCount: recordCountOf(file)
       }));
       return textResult({ root: ctx.root, fileCount: files.length, files });
     }
@@ -74,7 +70,7 @@ export async function startMcpServer(ctx: McpContext): Promise<void> {
     {
       title: "DirGlance inspect file",
       description:
-        "Inspect one indexed file by relative path. Returns table columns, statistics, and rows for tabular and SQLite files, or matching lines and snippets for documents and logs. Rel paths are strictly confined to the scanned root.",
+        "Inspect one indexed file by relative path. Returns table columns, statistics, and rows for tabular, Excel, and SQLite files, or matching lines and snippets for documents and logs. Rel paths are strictly confined to the scanned root.",
       annotations: { readOnlyHint: true },
       inputSchema: {
         relPath: z.string().min(1).describe("Indexed file path relative to the scanned root."),
@@ -99,8 +95,30 @@ export async function startMcpServer(ctx: McpContext): Promise<void> {
         group: file.group,
         sizeBytes: file.sizeBytes,
         modifiedAt: file.modifiedAt,
-        recordCount: recordCount(file)
+        recordCount: recordCountOf(file)
       };
+      if (file.sheets) {
+        const sheets = file.sheets.map((sheet) => {
+          const rows = needle
+            ? sheet.table.previewRows.filter((row) => matches(row, needle)).slice(0, 50)
+            : sheet.table.previewRows.slice(0, 50);
+          return {
+            name: sheet.name,
+            rowCount: sheet.table.rowCount,
+            matchedRows: rows.length,
+            columns: sheet.table.columns,
+            rows
+          };
+        });
+        return textResult({
+          ...base,
+          statistics: {
+            sheetCount: sheets.length,
+            rowCount: file.sheets.reduce((total, sheet) => total + sheet.table.rowCount, 0)
+          },
+          sheets
+        });
+      }
       if (file.table) {
         const rows = needle
           ? file.table.previewRows.filter((row) => matches(row, needle)).slice(0, 100)

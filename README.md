@@ -40,6 +40,10 @@ npx dirglance ./your-folder --port 4400 --no-open
   <img src="assets/architecture-card.svg" alt="DirGlance local-first architecture" width="100%" />
 </p>
 
+## Live Reload
+
+The web dashboard watches the scanned folder and refreshes automatically when files are added, changed, or removed. Updates are debounced at 400 ms and streamed over `/api/events` (SSE), and the sidebar shows a green **Live** pulse. Watching skips `.git`, `node_modules`, and hidden files.
+
 ## MCP Server
 
 Run DirGlance as a read-only stdio Model Context Protocol server for coding agents:
@@ -88,9 +92,10 @@ OpenCode (`opencode.json`):
 
 | Category | Formats | What you get |
 | --- | --- | --- |
-| Tabular | CSV, TSV, JSON, JSONL | Schema inference, previews, numeric summaries, chart hints |
+| Tabular | CSV, TSV, JSON, JSONL, Excel (`.xlsx`) | Schema inference, sheet previews, numeric summaries, chart hints |
 | Databases | SQLite (`.db`, `.sqlite`, `.sqlite3`) | Read-only table previews and row counts |
 | Documents & logs | Markdown, TXT, LOG, PDF | Extracted text, search snippets, log severity highlights |
+| Live reload | Watched folder (SSE) | Debounced refresh when files are added, changed, or removed; skips `.git`, `node_modules`, and hidden files |
 
 ## Security & Privacy
 

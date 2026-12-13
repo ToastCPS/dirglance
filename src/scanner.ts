@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import Papa from "papaparse";
+import readXlsxFile, { readSheetNames } from "read-excel-file/node";
+import type { Row } from "read-excel-file/node";
 import { DatabaseSync } from "node:sqlite";
 import { createRequire } from "node:module";
-import { ColumnSummary, ColumnType, FileRecord, TableSummary } from "./types.js";
+import { ColumnSummary, ColumnType, FileRecord, SheetSummary, TableSummary } from "./types.js";
 import { byGroupOrder, countSeverity, extOf, nowIso, sha1 } from "./utils.js";
 import { isPathInsideRoot } from "./security.js";
 
@@ -12,6 +14,7 @@ const require = createRequire(import.meta.url);
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_SCAN_FILES = 400;
 const MAX_DEPTH = 6;
+const MAX_XLSX_SHEETS = 12;
 
 function shouldSkipName(name: string): boolean {
   if (name === ".git" || name === "node_modules") return true;
@@ -23,6 +26,7 @@ function detectKind(filePath: string): FileRecord["kind"] | null {
   const ext = extOf(filePath);
   if (ext === ".csv") return "csv";
   if (ext === ".tsv") return "tsv";
+  if (ext === ".xlsx") return "xlsx";
   if (ext === ".json") return "json";
   if (ext === ".jsonl" || ext === ".ndjson") return "jsonl";
   if (ext === ".db" || ext === ".sqlite" || ext === ".sqlite3") return "sqlite";
@@ -34,7 +38,7 @@ function detectKind(filePath: string): FileRecord["kind"] | null {
 }
 
 function groupFor(kind: FileRecord["kind"]): FileRecord["group"] {
-  if (kind === "csv" || kind === "tsv" || kind === "json" || kind === "jsonl") return "tabular";
+  if (kind === "csv" || kind === "tsv" || kind === "xlsx" || kind === "json" || kind === "jsonl") return "tabular";
   if (kind === "sqlite") return "databases";
   return "documents";
 }
@@ -160,6 +164,45 @@ function parseJsonlRows(content: string): Array<Record<string, unknown>> {
   return rows;
 }
 
+function xlsxRowsToRecords(rows: Row[]): Array<Record<string, unknown>> {
+  if (rows.length === 0) return [];
+  const headerRow = rows[0] ?? [];
+  const baseHeaders = headerRow.map((cell, index) => {
+    const label = cell === null || cell === undefined ? "" : String(cell).trim();
+    return label || `Column ${index + 1}`;
+  });
+  const seen = new Map<string, number>();
+  const headers = baseHeaders.map((name) => {
+    const count = (seen.get(name) || 0) + 1;
+    seen.set(name, count);
+    return count === 1 ? name : `${name} (${count})`;
+  });
+  const records: Array<Record<string, unknown>> = [];
+  for (const row of rows.slice(1)) {
+    if (!row.some((cell) => cell !== null && cell !== undefined && cell !== "")) continue;
+    const record: Record<string, unknown> = {};
+    headers.forEach((name, index) => {
+      record[name] = row[index] ?? null;
+    });
+    records.push(record);
+  }
+  return records;
+}
+
+async function readXlsxSheets(absPath: string): Promise<SheetSummary[]> {
+  const names = await readSheetNames(absPath);
+  const sheets: SheetSummary[] = [];
+  for (const name of names.slice(0, MAX_XLSX_SHEETS)) {
+    try {
+      const rows = await readXlsxFile(absPath, { sheet: name });
+      sheets.push({ name, table: summarizeTable(xlsxRowsToRecords(rows)) });
+    } catch {
+      continue;
+    }
+  }
+  return sheets;
+}
+
 async function buildFileRecord(root: string, absPath: string): Promise<FileRecord | null> {
   const relPath = path.relative(root, absPath).replace(/\\/g, "/");
   const st = fs.statSync(absPath);
@@ -190,6 +233,19 @@ async function buildFileRecord(root: string, absPath: string): Promise<FileRecor
     });
     const rows = (parsed.data || []).filter((r) => r && typeof r === "object");
     base.table = summarizeTable(rows);
+    return base;
+  }
+
+  if (kind === "xlsx") {
+    try {
+      const sheets = await readXlsxSheets(absPath);
+      if (sheets.length === 0) return null;
+      base.sheets = sheets;
+      const preview = sheets.find((sheet) => sheet.table.rowCount > 0) ?? sheets[0];
+      if (preview) base.table = preview.table;
+    } catch {
+      return null;
+    }
     return base;
   }
 

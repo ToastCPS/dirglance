@@ -27,6 +27,11 @@ export interface SQLiteTableInfo {
   previewRows: Array<Record<string, string | number | boolean | null>>;
 }
 
+export interface SheetSummary {
+  name: string;
+  table: TableSummary;
+}
+
 export interface FileRecord {
   id: string;
   root: string;
@@ -37,8 +42,9 @@ export interface FileRecord {
   group: FileGroup;
   sizeBytes: number;
   modifiedAt: string;
-  kind: "csv" | "tsv" | "json" | "jsonl" | "sqlite" | "markdown" | "text" | "log" | "pdf";
+  kind: "csv" | "tsv" | "json" | "jsonl" | "sqlite" | "markdown" | "text" | "log" | "pdf" | "xlsx";
   table?: TableSummary;
+  sheets?: SheetSummary[];
   sqlite?: {
     tables: SQLiteTableInfo[];
   };

@@ -4,9 +4,11 @@ import path from "node:path";
 import fs from "node:fs";
 import { URL, fileURLToPath } from "node:url";
 import { FileRecord, SearchHit } from "./types.js";
-import { escapeHtml, formatBytes, tokenize } from "./utils.js";
+import { escapeHtml, formatBytes, recordCountOf, tokenize } from "./utils.js";
 import { safeResolve } from "./security.js";
 import { buildOverview } from "./overview.js";
+import { scanRoot } from "./scanner.js";
+import { watchRoot } from "./watcher.js";
 
 const webIndexUrl = new URL("./web/index.html", import.meta.url);
 const assetsBase = fileURLToPath(new URL("../assets/", import.meta.url));
@@ -89,6 +91,48 @@ async function readJsonBody(req: http.IncomingMessage): Promise<Record<string, u
 }
 
 export function createServer(ctx: ServerContext): http.Server {
+  const clients = new Set<http.ServerResponse>();
+  let rescanning = false;
+  let rescanQueued = false;
+
+  const broadcastReload = (): void => {
+    const payload = `event: reload\ndata: ${JSON.stringify({ at: new Date().toISOString() })}\n\n`;
+    for (const client of clients) {
+      try {
+        client.write(payload);
+      } catch {
+        clients.delete(client);
+      }
+    }
+  };
+
+  const rescan = async (): Promise<void> => {
+    if (rescanning) {
+      rescanQueued = true;
+      return;
+    }
+    rescanning = true;
+    try {
+      const scanned = await scanRoot(ctx.root);
+      ctx.files = scanned.files;
+      broadcastReload();
+    } catch {
+    } finally {
+      rescanning = false;
+      if (rescanQueued) {
+        rescanQueued = false;
+        void rescan();
+      }
+    }
+  };
+
+  const stopWatcher = watchRoot({
+    root: ctx.root,
+    onChange: () => {
+      void rescan();
+    }
+  });
+
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url || "/", "http://127.0.0.1");
@@ -131,6 +175,33 @@ export function createServer(ctx: ServerContext): http.Server {
           return;
         }
 
+        if (pathname === "/api/events" && req.method === "GET") {
+          res.writeHead(200, {
+            "Content-Type": "text/event-stream; charset=utf-8",
+            "Cache-Control": "no-cache, no-transform",
+            Connection: "keep-alive",
+            "X-Accel-Buffering": "no"
+          });
+          res.write("retry: 3000\n\n");
+          res.write(`event: ready\ndata: ${JSON.stringify({ root: ctx.root })}\n\n`);
+          clients.add(res);
+          const ping = setInterval(() => {
+            try {
+              res.write(": ping\n\n");
+            } catch {
+              clearInterval(ping);
+              clients.delete(res);
+            }
+          }, 15000);
+          const cleanup = (): void => {
+            clearInterval(ping);
+            clients.delete(res);
+          };
+          req.on("close", cleanup);
+          res.on("close", cleanup);
+          return;
+        }
+
         if (pathname === "/api/overview" && req.method === "GET") {
           json(res, 200, buildOverview(ctx));
           return;
@@ -145,7 +216,7 @@ export function createServer(ctx: ServerContext): http.Server {
             kind: f.kind,
             sizeBytes: f.sizeBytes,
             modifiedAt: f.modifiedAt,
-            records: f.table?.rowCount ?? f.sqlite?.tables.reduce((a, t) => a + t.rowCount, 0) ?? 0
+            records: recordCountOf(f)
           }));
           json(res, 200, { files });
           return;
@@ -223,6 +294,17 @@ export function createServer(ctx: ServerContext): http.Server {
     } catch {
       json(res, 500, { error: "Internal server error" });
     }
+  });
+
+  server.on("close", () => {
+    stopWatcher();
+    for (const client of clients) {
+      try {
+        client.end();
+      } catch {
+      }
+    }
+    clients.clear();
   });
 
   return server;

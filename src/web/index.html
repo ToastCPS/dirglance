@@ -184,6 +184,30 @@
       color: #a7f3d0;
     }
     .rail-status-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--emerald); }
+    .rail-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #34d399;
+    }
+    .rail-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--emerald);
+      animation: livePulse 2s infinite;
+    }
+    .rail-live.reconnecting { color: var(--muted2); }
+    .rail-live.reconnecting .rail-live-dot { background: var(--muted2); animation: none; }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
     .main {
       min-width: 0;
       padding: 20px 24px 32px;
@@ -470,6 +494,7 @@
     }
     .feed-emblem.csv { background: rgba(16, 185, 129, 0.15); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.3); }
     .feed-emblem.json { background: rgba(16, 185, 129, 0.15); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .feed-emblem.xlsx { background: rgba(16, 185, 129, 0.15); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.3); }
     .feed-emblem.sqlite { background: rgba(6, 182, 212, 0.15); color: #a5f3fc; border: 1px solid rgba(6, 182, 212, 0.3); }
     .feed-emblem.log { background: rgba(245, 158, 11, 0.15); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
     .feed-emblem.md { background: rgba(56, 189, 248, 0.15); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
@@ -604,7 +629,7 @@
         <img src="/assets/logo.svg" alt="dirglance" />
         <div class="brand-text">
           <h1>DirGlance</h1>
-          <span class="brand-tag">v0.2.0</span>
+          <span class="brand-tag">v0.3.0</span>
         </div>
       </div>
       <nav class="nav-group" aria-label="Primary">
@@ -633,6 +658,7 @@
         <div class="rail-footer-label">Workspace</div>
         <div id="railRootPath" class="rail-footer-path" title="">Loading...</div>
         <div class="rail-status"><span class="rail-status-dot"></span> Local · Private</div>
+        <div id="liveStatus" class="rail-live"><span class="rail-live-dot"></span> Live</div>
       </div>
     </aside>
     <main class="main">
@@ -784,7 +810,7 @@
     }
     function typeDotColor(kind) {
       const k = String(kind || "").toLowerCase();
-      if (k === "csv" || k === "tsv" || k === "json" || k === "jsonl") return "#10B981";
+      if (k === "csv" || k === "tsv" || k === "xlsx" || k === "json" || k === "jsonl") return "#10B981";
       if (k === "sqlite") return "#06B6D4";
       if (k === "log" || k === "md" || k === "markdown" || k === "txt" || k === "text" || k === "pdf") return "#F59E0B";
       return "#64748B";
@@ -799,6 +825,7 @@
     function emblemClass(kind) {
       const k = String(kind || "").toLowerCase();
       if (k === "csv" || k === "tsv") return "csv";
+      if (k === "xlsx") return "xlsx";
       if (k === "json" || k === "jsonl") return "json";
       if (k === "sqlite") return "sqlite";
       if (k === "log") return "log";
@@ -1125,9 +1152,17 @@
     function renderExplorerEmpty(message) {
       document.getElementById("explorerBody").innerHTML = '<div class="empty">' + escapeHtml(message) + '</div>';
     }
-    function renderTableExplorer(file) {
-      const cols = file.table.columns || [];
-      const rows = file.table.previewRows || [];
+    function tableStatsHtml(cols) {
+      return cols.slice(0, 6).map(function(c) {
+        if (c.type === "number" || c.type === "currency") {
+          return '<span class="type-pill">' + escapeHtml(c.name) + ': min ' + (c.min != null ? c.min : "-") + ' · max ' + (c.max != null ? c.max : "-") + '</span>';
+        }
+        return '<span class="type-pill">' + escapeHtml(c.name) + ': ' + Number(c.nullCount || 0) + ' nulls</span>';
+      }).join("");
+    }
+    function tableHtml(table) {
+      const cols = table && table.columns ? table.columns : [];
+      const rows = table && table.previewRows ? table.previewRows : [];
       const head = cols.map(function(c) {
         return '<th>' + escapeHtml(c.name) + '</th>';
       }).join("");
@@ -1137,13 +1172,18 @@
           return '<td>' + escapeHtml(v == null ? "" : String(v)) + '</td>';
         }).join("") + '</tr>';
       }).join("");
-      const stats = cols.slice(0, 6).map(function(c) {
-        if (c.type === "number" || c.type === "currency") {
-          return '<span class="type-pill">' + escapeHtml(c.name) + ': min ' + (c.min != null ? c.min : "-") + ' · max ' + (c.max != null ? c.max : "-") + '</span>';
-        }
-        return '<span class="type-pill">' + escapeHtml(c.name) + ': ' + Number(c.nullCount || 0) + ' nulls</span>';
-      }).join("");
-      document.getElementById("explorerBody").innerHTML = (stats ? '<div class="viewer-tools">' + stats + '</div>' : '') + '<div class="table-wrap"><table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+      const stats = tableStatsHtml(cols);
+      return (stats ? '<div class="viewer-tools">' + stats + '</div>' : '') + '<div class="table-wrap"><table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    }
+    function renderTableExplorer(file) {
+      if (Array.isArray(file.sheets) && file.sheets.length > 0) {
+        document.getElementById("explorerBody").innerHTML = file.sheets.map(function(sheet) {
+          return '<div style="margin-bottom:24px;"><div style="margin-bottom:10px;font-weight:600;font-size:14px;">' + escapeHtml(sheet.name) + ' <span style="font-weight:400;color:var(--muted);font-family:ui-monospace,monospace;font-size:12px;">(' + Number(sheet.table.rowCount || 0) + ' rows)</span></div>' + tableHtml(sheet.table) + '</div>';
+        }).join("");
+        return;
+      }
+      if (!file.table) { renderExplorerEmpty("No preview available for this file."); return; }
+      document.getElementById("explorerBody").innerHTML = tableHtml(file.table);
     }
     function renderSqliteExplorer(file) {
       const tables = file.sqlite && file.sqlite.tables ? file.sqlite.tables : [];
@@ -1205,7 +1245,7 @@
         const file = await api("/api/file/" + encodeURIComponent(fileId));
         activeFile = file;
         updateExplorerHeader(file);
-        if (file.table) renderTableExplorer(file);
+        if (file.sheets || file.table) renderTableExplorer(file);
         else if (file.sqlite) renderSqliteExplorer(file);
         else if (file.kind === "log") { logFilter = "all"; renderLogViewer(file); }
         else if (file.document) renderDocViewer(file);
@@ -1240,7 +1280,7 @@
           banner.style.borderColor = "rgba(245, 158, 11, 0.35)";
           banner.style.background = "rgba(245, 158, 11, 0.06)";
           banner.innerHTML = '<div class="tile-label" style="margin-bottom:8px;">No Supported Files</div>' +
-            '<div style="font-size:14px;color:var(--text);line-height:1.6;max-width:900px;">No supported data files found in this folder. DirGlance indexes CSV, TSV, JSON, JSONL, SQLite, PDF, Markdown, TXT, and LOG files. Scanning skips <span style="font-family:ui-monospace,monospace;">.git</span>, <span style="font-family:ui-monospace,monospace;">node_modules</span>, and hidden files.</div>' +
+            '<div style="font-size:14px;color:var(--text);line-height:1.6;max-width:900px;">No supported data files found in this folder. DirGlance indexes CSV, TSV, XLSX, JSON, JSONL, SQLite, PDF, Markdown, TXT, and LOG files. Scanning skips <span style="font-family:ui-monospace,monospace;">.git</span>, <span style="font-family:ui-monospace,monospace;">node_modules</span>, and hidden files.</div>' +
             '<div style="margin-top:10px;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace;">Tip: point DirGlance at a folder containing data files, or run <span style="color:#a7f3d0;">npx dirglance --demo</span> to explore sample data.</div>';
           const section = document.getElementById("overviewSection");
           section.insertBefore(banner, section.firstChild);
@@ -1263,6 +1303,57 @@
       allFiles = Array.isArray(data.files) ? data.files : [];
       renderGroups(allFiles);
       renderSparkline();
+    }
+    const scrollSelectors = "#explorerBody .table-wrap, #explorerBody .viewer, .file-list";
+    function captureScrollState() {
+      const elements = [];
+      document.querySelectorAll(scrollSelectors).forEach(function(el) {
+        elements.push({ top: el.scrollTop, left: el.scrollLeft });
+      });
+      return { x: window.scrollX, y: window.scrollY, elements: elements };
+    }
+    function restoreScrollState(state) {
+      window.scrollTo(state.x, state.y);
+      const nodes = document.querySelectorAll(scrollSelectors);
+      nodes.forEach(function(el, i) {
+        const saved = state.elements[i];
+        if (!saved) return;
+        el.scrollTop = saved.top;
+        el.scrollLeft = saved.left;
+      });
+    }
+    let liveReloading = false;
+    let liveQueued = false;
+    async function applyLiveReload() {
+      if (liveReloading) { liveQueued = true; return; }
+      liveReloading = true;
+      const scroll = captureScrollState();
+      try {
+        await refreshOverview();
+        await refreshFiles();
+        if (activeFileId) {
+          const stillPresent = allFiles.some(function(f) { return f.id === activeFileId; });
+          if (stillPresent) await loadFile(activeFileId);
+          else loadOverview();
+        }
+      } catch (err) {
+      } finally {
+        restoreScrollState(scroll);
+        liveReloading = false;
+        if (liveQueued) { liveQueued = false; void applyLiveReload(); }
+      }
+    }
+    function connectEvents() {
+      if (typeof EventSource === "undefined") return;
+      const live = document.getElementById("liveStatus");
+      const source = new EventSource(withToken("/api/events"));
+      source.addEventListener("open", function() {
+        if (live) live.classList.remove("reconnecting");
+      });
+      source.addEventListener("reload", function() { void applyLiveReload(); });
+      source.addEventListener("error", function() {
+        if (live) live.classList.add("reconnecting");
+      });
     }
     function openPalette() {
       const modal = document.getElementById("paletteModal");
@@ -1379,6 +1470,7 @@
         document.getElementById("explorerBody").innerHTML = '<div class="empty">Failed to load dashboard data.</div>';
       }
     })();
+    connectEvents();
   </script>
 </body>
 </html>

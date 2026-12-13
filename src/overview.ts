@@ -1,4 +1,5 @@
 import { FileRecord, OverviewPayload } from "./types.js";
+import { recordCountOf } from "./utils.js";
 
 export interface OverviewContext {
   root: string;
@@ -12,8 +13,7 @@ export function buildOverview(ctx: OverviewContext): OverviewPayload {
   let totalRecords = 0;
   let anomalyCount = 0;
   for (const f of files) {
-    if (f.table) totalRecords += f.table.rowCount;
-    if (f.sqlite) totalRecords += f.sqlite.tables.reduce((a, t) => a + t.rowCount, 0);
+    totalRecords += recordCountOf(f);
     if (f.document) anomalyCount += f.document.severityCounts.error + f.document.severityCounts.warn;
   }
   const groups = {
@@ -67,14 +67,14 @@ export function buildOverview(ctx: OverviewContext): OverviewPayload {
     .sort((a, b) => b.sizeBytes - a.sizeBytes)
     .slice(0, 8)
     .map((f) => {
-      const records = f.table?.rowCount ?? f.sqlite?.tables.reduce((a, t) => a + t.rowCount, 0);
+      const records = recordCountOf(f);
       return {
         id: f.id,
         name: f.name,
         relPath: f.relPath,
         group: f.group,
         sizeBytes: f.sizeBytes,
-        ...(records !== undefined ? { records } : {})
+        records
       };
     });
   return {

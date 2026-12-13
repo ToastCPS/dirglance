@@ -63,6 +63,12 @@ export function countSeverity(text: string): { error: number; warn: number; info
   return { error, warn, info };
 }
 
+export function recordCountOf(file: FileRecord): number {
+  if (file.sheets) return file.sheets.reduce((total, sheet) => total + sheet.table.rowCount, 0);
+  if (file.sqlite) return file.sqlite.tables.reduce((total, table) => total + table.rowCount, 0);
+  return file.table?.rowCount ?? 0;
+}
+
 export function byGroupOrder(a: FileRecord, b: FileRecord): number {
   const order: Record<FileRecord["group"], number> = {
     tabular: 0,
