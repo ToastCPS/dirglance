@@ -4,21 +4,19 @@ import path from "node:path";
 import os from "node:os";
 import net from "node:net";
 import crypto from "node:crypto";
-import { fileURLToPath } from "node:url";
 import open from "open";
 import { scanRoot } from "./scanner.js";
 import { createServer } from "./server.js";
 import { generateDemoDir } from "./demo.js";
-import { formatBytes } from "./utils.js";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { formatBytes, packageVersion } from "./utils.js";
+import { startMcpServer } from "./mcp.js";
 
 type Args = {
   target: string;
   demo: boolean;
   port: number;
   noOpen: boolean;
+  mcp: boolean;
   help: boolean;
   version: boolean;
 };
@@ -29,6 +27,7 @@ function parseArgs(argv: string[]): Args {
     demo: false,
     port: 4310,
     noOpen: false,
+    mcp: false,
     help: false,
     version: false
   };
@@ -37,6 +36,7 @@ function parseArgs(argv: string[]): Args {
     if (a === undefined) continue;
     if (a === "--demo") args.demo = true;
     else if (a === "--no-open") args.noOpen = true;
+    else if (a === "--mcp") args.mcp = true;
     else if (a === "--help" || a === "-h") args.help = true;
     else if (a === "--version" || a === "-v") args.version = true;
     else if (a === "--port") {
@@ -68,6 +68,7 @@ function printHelp(): void {
     "",
     "Options:",
     "  --demo           Use an in-memory generated sample dataset",
+    "  --mcp            Run a read-only stdio MCP server instead of the web UI",
     "  --port <number>  Preferred port (default: 4310, auto-increments if busy)",
     "  --no-open        Do not open the browser automatically",
     "  --help, -h       Show help",
@@ -77,9 +78,7 @@ function printHelp(): void {
 }
 
 function printVersion(): void {
-  const pkgPath = path.resolve(__dirname, "..", "package.json");
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")) as { version: string };
-  console.log(pkg.version);
+  console.log(packageVersion());
 }
 
 function canListen(port: number): Promise<boolean> {
@@ -123,6 +122,10 @@ async function main(): Promise<void> {
   }
 
   const scanned = await scanRoot(root);
+  if (args.mcp) {
+    await startMcpServer({ root: scanned.root, files: scanned.files });
+    return;
+  }
   const port = await findPort(args.port);
   const token = crypto.randomBytes(24).toString("hex");
   const ctx = {
@@ -139,7 +142,7 @@ async function main(): Promise<void> {
 
   const url = `http://127.0.0.1:${port}/?token=${encodeURIComponent(token)}`;
   const totalBytes = scanned.files.reduce((a, f) => a + f.sizeBytes, 0);
-  console.log("DirGlance v0.1.0");
+  console.log(`DirGlance v${packageVersion()}`);
   console.log(`Local URL: ${url}`);
   console.log(`Root: ${scanned.root}`);
   console.log(`Files scanned: ${scanned.files.length}`);

@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { FileRecord } from "./types.js";
 
 export function sha1(input: string): string {
@@ -33,6 +35,12 @@ export function formatBytes(bytes: number): string {
 
 export function extOf(filePath: string): string {
   return path.extname(filePath).toLowerCase();
+}
+
+export function packageVersion(): string {
+  const pkgPath = fileURLToPath(new URL("../package.json", import.meta.url));
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")) as { version: string };
+  return pkg.version;
 }
 
 export function clampNumber(value: number, min: number, max: number): number {

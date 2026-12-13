@@ -40,6 +40,44 @@ npx dirglance ./your-folder --port 4400 --no-open
   <img src="assets/architecture-card.svg" alt="DirGlance local-first architecture" width="100%" />
 </p>
 
+## MCP Server
+
+Run DirGlance as a read-only stdio Model Context Protocol server for coding agents:
+
+```bash
+npx dirglance --mcp ./your-folder
+```
+
+Tools exposed: `dirglance_overview`, `dirglance_list_files`, and `dirglance_inspect_file` (strictly root-jailed). All diagnostics go to stderr, keeping stdout clean for the MCP transport.
+
+Claude Code and Cursor (`.mcp.json` or `.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "dirglance": {
+      "command": "npx",
+      "args": ["-y", "dirglance", "--mcp", "./your-folder"]
+    }
+  }
+}
+```
+
+OpenCode (`opencode.json`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "dirglance": {
+      "type": "local",
+      "command": ["npx", "-y", "dirglance", "--mcp", "./your-folder"],
+      "enabled": true
+    }
+  }
+}
+```
+
 ## Project signals
 
 <p align="center">
@@ -66,7 +104,7 @@ npx dirglance ./your-folder --port 4400 --no-open
 
 ## AI Agents
 
-DirGlance ships with `SKILL.md` at the repo root for agent runtimes that support skills. Use it to standardize how agents launch DirGlance, inspect `/api/overview` and `/api/files`, and summarize findings.
+DirGlance ships with `SKILL.md` at the repo root for agent runtimes that support skills. Use it to standardize how agents launch DirGlance, inspect `/api/overview` and `/api/files`, and summarize findings. Agents with MCP support can instead use `npx dirglance --mcp ./your-folder` for the same read-only summaries over stdio.
 
 ## License
 
