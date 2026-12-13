@@ -1,6 +1,6 @@
 {
   "name": "dirglance",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn any local directory into a fast, interactive local web dashboard.",
   "type": "module",
   "license": "MIT",
