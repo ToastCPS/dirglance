@@ -10,8 +10,9 @@
   <a href="https://www.npmjs.com/package/dirglance"><img alt="npm version" src="https://img.shields.io/npm/v/dirglance?color=10B981&label=npm&style=flat-square" /></a>
   <a href="https://github.com/ToastCPS/dirglance"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ToastCPS/dirglance?color=06B6D4&style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square" /></a>
-  ![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-1E293B?style=flat-square)
 </p>
+
+![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-1E293B?style=flat-square)
 
 <p align="center">
   <img src="assets/hero-card.svg" alt="DirGlance hero card" width="100%" />
@@ -39,10 +40,10 @@ npx dirglance ./your-folder --port 4400 --no-open
   <img src="assets/architecture-card.svg" alt="DirGlance local-first architecture" width="100%" />
 </p>
 
-## Dashboard preview
+## Project signals
 
 <p align="center">
-  <img src="assets/dashboard-preview.png" alt="DirGlance Bento dashboard preview" width="100%" />
+  <img src="assets/stars-chart.svg" alt="DirGlance stars and downloads" width="100%" />
 </p>
 
 ## Supported Formats
