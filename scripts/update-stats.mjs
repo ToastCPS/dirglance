@@ -7,7 +7,7 @@ const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
 const packageName = pkg.name || "dirglance";
 const repoEnv = process.env.GITHUB_REPOSITORY || "";
 const repoParts = repoEnv.split("/");
-const owner = repoParts[0] || process.env.STATS_OWNER || "";
+const owner = repoParts[0] || process.env.STATS_OWNER || "ToastCPS";
 const repo = repoParts[1] || process.env.STATS_REPO || "dirglance";
 
 async function fetchJson(url, headers) {

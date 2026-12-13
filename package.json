@@ -4,6 +4,10 @@
   "description": "Turn any local directory into a fast, interactive local web dashboard.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ToastCPS/dirglance.git"
+  },
   "engines": {
     "node": ">=20"
   },
