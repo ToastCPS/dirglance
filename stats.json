@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T19:15:36.190Z",
+  "generatedAt": "2026-12-15T01:03:56.208Z",
   "packageName": "dirglance",
-  "repo": null,
-  "stars": 0,
-  "downloads": 0,
+  "repo": "ToastCPS/dirglance",
+  "stars": 1,
+  "downloads": 1113,
   "series": [
     {
       "label": "Jan 26",
@@ -31,27 +31,27 @@
     },
     {
       "label": "Jul 26",
-      "value": 0
+      "value": 1
     },
     {
       "label": "Aug 26",
-      "value": 0
+      "value": 1
     },
     {
       "label": "Sep 26",
-      "value": 0
+      "value": 1
     },
     {
       "label": "Oct 26",
-      "value": 0
+      "value": 1
     },
     {
       "label": "Nov 26",
-      "value": 0
+      "value": 1
     },
     {
       "label": "Dec 26",
-      "value": 0
+      "value": 1
     }
   ]
 }
